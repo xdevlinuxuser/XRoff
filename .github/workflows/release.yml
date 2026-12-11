@@ -1,0 +1,33 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release
+      - name: Package assets
+        run: |
+          install -m 755 target/release/xroff xroff-linux-x86_64
+          cp xroff-linux-x86_64 xroff
+          sha256sum xroff-linux-x86_64 > xroff-linux-x86_64.sha256
+          sha256sum xroff > xroff.sha256
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            xroff
+            xroff-linux-x86_64
+            xroff.sha256
+            xroff-linux-x86_64.sha256

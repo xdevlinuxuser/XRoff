@@ -1,0 +1,39 @@
+Title: Welcome to XRoff
+Author: Xdev
+Date: 2026-12-11
+
+# Hello from Xdev's Roff
+
+This is **XRoff** — a remake of GNU groff that is *much* easier to use.
+No `.PP`, no `\fB`, no sixty man pages. Just write, and it works.
+
+## Why XRoff?
+
+- Dead-simple syntax you can learn in one minute
+- Plain text in, **text**, HTML, or groff out
+- Pipe groff output to make a real PDF
+- One tiny Rust binary, zero dependencies
+
+## How it works
+
+1. Write a `.xroff` file like this one
+2. Run `xroff file.xroff -f html` for a web page
+3. Run `xroff file.xroff -f groff | groff -ms -Tpdf > file.pdf` for PDF
+
+> groff is powerful, but XRoff should feel like writing a note,
+> not programming a typesetter.
+
+### Inline stuff
+
+You can use `code`, ~~strike~~, [links](https://example.com),
+and even nested **bold with *italic* inside**.
+
+---
+
+```
+fn main() {
+    println!("Hello from XRoff!");
+}
+```
+
+That's it. Happy typesetting!

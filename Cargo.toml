@@ -1,0 +1,15 @@
+[package]
+name = "xroff"
+version = "0.1.0"
+edition = "2021"
+description = "XRoff — Xdev's Roff. A dead-simple document formatter, much easier than groff."
+license = "MIT"
+authors = ["Xdev"]
+
+[[bin]]
+name = "xroff"
+path = "src/xroff.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
